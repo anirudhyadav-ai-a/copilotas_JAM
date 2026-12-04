@@ -42,3 +42,8 @@ packages = [
     "copilotas_JAM.examples.code_graph.refactor_planner",
     "copilotas_JAM.utils",
 ]
+
+[tool.ruff.lint]
+# The package is named copilotas_JAM (with capitals) and the README's `python -m copilotas_JAM…` commands depend on it,
+# so the module-name rule is switched off rather than renaming the package.
+extend-ignore = ["N999"]
