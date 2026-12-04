@@ -30,14 +30,14 @@ _node_id = _mod._node_id
 class TestPythonParser:
     def test_parse_empty_source(self):
         parser = PythonParser()
-        nodes, edges = parser.parse("", "empty.py")
+        nodes, _edges = parser.parse("", "empty.py")
         assert len(nodes) == 1  # FILE node only
         assert nodes[0].type == "FILE"
 
     def test_parse_function(self):
         source = "def greet(name: str) -> str:\n    return f'Hello {name}'\n"
         parser = PythonParser()
-        nodes, edges = parser.parse(source, "greet.py")
+        nodes, _edges = parser.parse(source, "greet.py")
         fn_nodes = [n for n in nodes if n.type == "FUNCTION"]
         assert len(fn_nodes) == 1
         assert fn_nodes[0].name == "greet"
@@ -56,7 +56,7 @@ class TestPythonParser:
     def test_parse_imports(self):
         source = "import os\nfrom pathlib import Path\n"
         parser = PythonParser()
-        nodes, edges = parser.parse(source, "imports.py")
+        nodes, _edges = parser.parse(source, "imports.py")
         import_nodes = [n for n in nodes if n.type == "IMPORT"]
         assert len(import_nodes) == 2
         names = {n.name for n in import_nodes}
@@ -72,14 +72,14 @@ class TestPythonParser:
     def test_calls_edges(self):
         source = "def foo():\n    bar()\n    baz()\n"
         parser = PythonParser()
-        nodes, edges = parser.parse(source, "calls.py")
+        _nodes, edges = parser.parse(source, "calls.py")
         call_edges = [e for e in edges if e.type == "CALLS"]
         assert len(call_edges) == 2
 
     def test_async_function(self):
         source = "async def fetch(url: str) -> bytes:\n    pass\n"
         parser = PythonParser()
-        nodes, edges = parser.parse(source, "async.py")
+        nodes, _edges = parser.parse(source, "async.py")
         fn_nodes = [n for n in nodes if n.type == "FUNCTION"]
         assert len(fn_nodes) == 1
         assert "async def" in fn_nodes[0].signature

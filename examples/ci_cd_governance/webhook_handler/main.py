@@ -164,7 +164,7 @@ async def process_review(event: WebhookEvent, review_type: str) -> None:
 # ---------------------------------------------------------------------------
 
 
-def create_app() -> "FastAPI":
+def create_app() -> FastAPI:
     """Create the webhook handler FastAPI app."""
     if not HAS_FASTAPI:
         raise ImportError("FastAPI and uvicorn are required")

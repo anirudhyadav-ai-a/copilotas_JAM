@@ -21,6 +21,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import ClassVar
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -172,7 +173,7 @@ class FileLevelReviewer:
     method with an LLM call using the rubric as the system prompt.
     """
 
-    _PATTERNS: list[tuple[str, str, str, str]] = [
+    _PATTERNS: ClassVar[list[tuple[str, str, str, str]]] = [
         # (regex, severity, category, description)
         (
             r"(?i)\b(password|secret|api_key)\s*=\s*['\"][^'\"]+['\"]",

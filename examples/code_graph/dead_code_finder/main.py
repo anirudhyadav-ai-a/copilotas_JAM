@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python_parser"))
-from main import SQLiteStore  # noqa: E402
+from main import SQLiteStore
 
 # ---------------------------------------------------------------------------
 # Data model
