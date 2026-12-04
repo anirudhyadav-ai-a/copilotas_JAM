@@ -7,8 +7,10 @@ services:
   app:
     build: .
     ports: ["8080:8080"]
-    volumes: [".:/app"]
-    env_file: [".env"]
+    volumes: [".:/app/copilotas_JAM"]
+    env_file:
+      - path: .env          # optional: API keys for live LLM calls
+        required: false
     environment:
       - REDIS_URL=redis://redis:6379
       - DATABASE_URL=postgresql://app:app@postgres:5432/judgedb

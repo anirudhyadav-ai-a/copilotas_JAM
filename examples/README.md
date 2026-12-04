@@ -43,5 +43,5 @@ python -m copilotas_JAM.examples.ci_cd_governance.metrics_collector.main
 ```
 
 ```bash
-pytest copilotas_JAM/ -v
+pytest -v          # from the repository root
 ```

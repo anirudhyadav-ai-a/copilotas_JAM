@@ -25,7 +25,7 @@ copilotas_JAM/
 ├── README.md
 ├── Dockerfile
 ├── docker-compose.yml
-├── ci.yml                          ← CI workflow template
+├── .github/workflows/ci.yml        ← CI: tests + lint on every push and PR
 │
 ├── tests/
 │   └── test_copilotas_jam.py
@@ -151,7 +151,7 @@ python -m copilotas_JAM.examples.ci_cd_governance.metrics_collector.main
 docker-compose up
 
 # Tests
-pytest copilotas_JAM/ -v
+pytest -v          # from the repository root
 ```
 
 ---

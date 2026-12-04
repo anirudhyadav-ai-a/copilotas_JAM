@@ -1,12 +1,9 @@
-# CI workflow for copilotas_JAM — copy to .github/workflows/copilotas_JAM-ci.yml to activate
-# Run: triggered on push/PR touching copilotas_JAM/**
-name: CI — copilotas_JAM
+name: CI
 
 on:
   push:
-    paths: ["copilotas_JAM/**"]
+    branches: [main]
   pull_request:
-    paths: ["copilotas_JAM/**"]
 
 jobs:
   test:
@@ -18,7 +15,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[all]"
-      - run: pytest copilotas_JAM/ -v --tb=short
+      # The repository root is the copilotas_JAM package; importlib mode imports tests
+      # through the installed package whatever the checkout folder is called.
+      - run: pytest -v --tb=short --import-mode=importlib
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -32,5 +31,5 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install ruff black
-      - run: ruff check copilotas_JAM/
-      - run: black --check copilotas_JAM/
+      - run: ruff check .
+      - run: black --check .

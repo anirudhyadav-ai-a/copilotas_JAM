@@ -362,8 +362,8 @@ def main() -> None:
     if len(sys.argv) > 1:
         target_dir = Path(sys.argv[1])
     else:
-        # Default: parse the intelligence_tiers phase as a demo
-        target_dir = Path(__file__).parents[3].parent / "intelligence_tiers"
+        # Default: parse this repository's own code as a demo
+        target_dir = Path(__file__).parents[3]
 
     if not target_dir.exists():
         print(f"Directory not found: {target_dir}")

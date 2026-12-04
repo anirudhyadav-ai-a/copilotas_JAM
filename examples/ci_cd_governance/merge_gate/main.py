@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pr_reviewer"))
-from main import FileFinding, FileVerdict, PRVerdict  # noqa: E402
+from main import FileFinding, FileVerdict, PRVerdict
 
 # ---------------------------------------------------------------------------
 # Data model

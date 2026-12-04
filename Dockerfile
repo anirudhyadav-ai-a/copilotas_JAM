@@ -8,7 +8,8 @@ FROM python:3.12-slim AS runtime
 WORKDIR /app
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser
 COPY --from=builder /wheels /usr/local/lib/python3.12/site-packages
-COPY . .
+# The repository root is the `copilotas_JAM` package, so it goes in a folder of that name.
+COPY . ./copilotas_JAM/
 RUN chown -R appuser:appgroup /app
 USER appuser
 EXPOSE 8080

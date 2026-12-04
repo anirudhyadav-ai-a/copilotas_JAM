@@ -1,7 +1,7 @@
 """
 Test suite — copilotas_JAM
 
-Run: pytest copilotas_JAM/ -v
+Run from the repository root: pytest -v
 
 TODO — implement tests for all must-have features:
   Each test file maps to one example:

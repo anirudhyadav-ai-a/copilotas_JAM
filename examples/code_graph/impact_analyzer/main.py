@@ -22,7 +22,7 @@ from pathlib import Path
 
 # Re-use the SQLiteStore from python_parser
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python_parser"))
-from main import SQLiteStore  # noqa: E402
+from main import SQLiteStore
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -199,9 +199,8 @@ class TestCoverageMapper:
                 test_files.append(file_path)
 
             # Also match by naming convention (test_<module>)
-            if base_name.lower() in file_path.lower():
-                if file_path not in test_files:
-                    test_files.append(file_path)
+            if base_name.lower() in file_path.lower() and file_path not in test_files:
+                test_files.append(file_path)
 
         return TestMapping(symbol=symbol, test_files=test_files)
 

@@ -13,7 +13,7 @@ import pytest
 # Add the pr_reviewer directory to path for direct import
 sys.path.insert(0, str(Path(__file__).parent))
 
-from main import (  # noqa: E402
+from main import (
     DiffExtractor,
     DiffFile,
     FileFinding,
